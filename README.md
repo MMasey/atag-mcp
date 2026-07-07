@@ -9,6 +9,12 @@ ATAG 2.0 defines how authoring tools (rich-text editors, CMSes, IDEs, website bu
 - **Part A** — Be accessible to authors with disabilities (the tool's own UI)
 - **Part B** — Help authors produce accessible web content (alt text prompts, accessibility checkers, accessible templates, etc.)
 
+## Why this exists
+
+ATAG 2.0 has been a W3C Recommendation since 2015, but adoption among authoring tools remains limited — partly because the guidance is easy to overlook at the moment design and implementation decisions are actually made. With more authoring tool features now being built with the help of AI coding assistants, this server puts the full spec within the assistant's reach: describe the feature you're working on (an image upload dialog, a rich-text toolbar, a template picker) and get back the actual success criteria that apply, rather than a half-remembered summary. The aim is to lower the cost of *considering* ATAG at all — the first step towards tools that support it.
+
+The data is a static, hand-checked copy of the ATAG 2.0 spec — not fetched or generated at runtime — so answers stay faithful to the W3C source. A weekly workflow checks for upstream spec changes.
+
 ## Tools
 
 | Tool | Description |
@@ -112,6 +118,13 @@ npm version minor   # new features: 1.0.0 → 1.1.0
 npm version major   # breaking:     1.0.0 → 2.0.0
 
 git push && git push --tags
+```
+
+When bumping the version, also update the `version` fields in `server.json` to match — the [MCP Registry](https://registry.modelcontextprotocol.io) validates them against the published npm package. After the npm publish succeeds, refresh the registry listing with:
+
+```bash
+mcp-publisher login github
+mcp-publisher publish
 ```
 
 Publishing requires the `NPM_TOKEN` repository secret (a granular npm access token with write access to `atag-mcp`). If the token expires or is rotated, add the new one under the same secret name, then run the manual **Check npm token** workflow (Actions tab) to verify it authenticates before tagging a release.
