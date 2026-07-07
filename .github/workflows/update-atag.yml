@@ -10,7 +10,7 @@ jobs:
   check-updates:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       issues: write
 
     steps:
