@@ -90,6 +90,18 @@ npm run validate-data  # Validate data/atag.json structure
 npm run check-updates  # Check if W3C spec has changed
 ```
 
+## Branching and commits
+
+This project follows [git flow](https://nvie.com/posts/a-successful-git-branching-model/) with [Conventional Commits](https://www.conventionalcommits.org/):
+
+- `main` — released code only; every merge to main is tagged and published
+- `develop` — integration branch; day-to-day work lands here
+- `feature/<name>` — branched from and merged back to `develop`
+- `release/<version>` — branched from `develop`, merged to `main` (tagged) and back to `develop`
+- `hotfix/<name>` — branched from `main` for urgent fixes, merged to both `main` and `develop`
+
+Commit messages use conventional prefixes: `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:`, `refactor:` (with `!` or a `BREAKING CHANGE:` footer for breaking changes).
+
 ## Releasing
 
 Versioning uses standard npm version bumps. Pushing a `v*` tag triggers the GitHub Actions publish workflow, which runs tests and publishes to npm automatically.
