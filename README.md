@@ -102,10 +102,7 @@ npm version major   # breaking:     1.0.0 → 2.0.0
 git push && git push --tags
 ```
 
-**One-time setup** (do this before the first release):
-1. Create an npm account at https://www.npmjs.com if you don't have one
-2. Generate a token: npmjs.com → Profile → Access Tokens → Generate New Token → **Granular Access Token** → set package `atag-mcp` write access
-3. Add it to your GitHub repo: Settings → Secrets and variables → Actions → New secret → name it `NPM_TOKEN`
+Publishing requires the `NPM_TOKEN` repository secret (a granular npm access token with write access to `atag-mcp`). If the token expires or is rotated, add the new one under the same secret name, then run the manual **Check npm token** workflow (Actions tab) to verify it authenticates before tagging a release.
 
 ## Keeping data current
 
