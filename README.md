@@ -1,5 +1,10 @@
 # ATAG MCP
 
+[![npm version](https://img.shields.io/npm/v/atag-mcp)](https://www.npmjs.com/package/atag-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.MMasey%2Fatag--mcp-0098FF)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.MMasey/atag-mcp)
+[![ATAG spec check](https://github.com/MMasey/atag-mcp/actions/workflows/update-atag.yml/badge.svg)](https://github.com/MMasey/atag-mcp/actions/workflows/update-atag.yml)
+[![license](https://img.shields.io/npm/l/atag-mcp)](LICENSE)
+
 An MCP (Model Context Protocol) server that provides guidance on [ATAG 2.0](https://www.w3.org/TR/ATAG20/) — the W3C Authoring Tool Accessibility Guidelines — to help authoring tool developers build more accessible software.
 
 ## What is ATAG?
