@@ -1,6 +1,6 @@
 {
   "name": "atag-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mcpName": "io.github.MMasey/atag-mcp",
   "description": "MCP server providing ATAG 2.0 (Authoring Tool Accessibility Guidelines) guidance for authoring tool developers",
   "type": "module",
