@@ -1,0 +1,53 @@
+{
+  "name": "atag-mcp",
+  "version": "1.0.0",
+  "description": "MCP server providing ATAG 2.0 (Authoring Tool Accessibility Guidelines) guidance for authoring tool developers",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "atag-mcp": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist/",
+    "data/"
+  ],
+  "scripts": {
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "validate-data": "tsx scripts/build-data.ts",
+    "check-updates": "tsx scripts/check-updates.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+"zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MMasey/atag-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MMasey/atag-mcp/issues"
+  },
+  "homepage": "https://github.com/MMasey/atag-mcp#readme",
+  "keywords": [
+    "atag",
+    "accessibility",
+    "authoring-tools",
+    "mcp",
+    "w3c"
+  ],
+  "license": "MIT"
+}

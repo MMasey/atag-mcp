@@ -1,0 +1,71 @@
+name: Check for ATAG Spec Updates
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check-updates:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - run: npm ci
+
+      - name: Check for W3C spec changes
+        id: check
+        run: |
+          npm run check-updates
+        continue-on-error: true
+
+      - name: Open issue if spec has changed
+        if: steps.check.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = 'W3C ATAG spec content has changed — review and update data/atag.json';
+            const body = [
+              '## ATAG Spec Update Detected',
+              '',
+              'The weekly spec check found that the W3C ATAG 2.0 (or Implementing ATAG 2.0) document content has changed.',
+              '',
+              '### Action required',
+              '',
+              '1. Review the W3C spec for changes: https://www.w3.org/TR/ATAG20/',
+              '2. Review the Implementing ATAG doc: https://www.w3.org/TR/IMPLEMENTING-ATAG20/',
+              '3. Update `data/atag.json` to reflect any new or modified success criteria',
+              '4. Run `npm run validate-data` to verify the data is valid',
+              '5. Run `npm run check-updates -- --save` to update the stored hash',
+              '6. Commit and push the changes',
+              '',
+              '*This issue was automatically created by the weekly spec check workflow.*',
+            ].join('\n');
+
+            // Check if a similar open issue already exists
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'spec-update',
+            });
+
+            if (issues.data.length === 0) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['spec-update'],
+              });
+            }
